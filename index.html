@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="km" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RCA / CAPA & FMEA • Risk Log</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'media', theme: { extend: { fontFamily: { sans: ['"Noto Sans Khmer"', 'Inter', 'sans-serif'] } } } };</script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
+  <div class="max-w-xl mx-auto px-4 py-6 space-y-4">
+    <header class="flex items-start justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+      <div>
+        <span class="inline-block rounded-full bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-200 text-xs font-semibold px-3 py-0.5 mb-1">RAD-PS-RCA-001-v1.0 • Tool 17</span>
+        <h1 class="text-xl font-bold">RCA / CAPA &amp; FMEA <span class="block text-xs font-medium text-slate-500">Root Cause &amp; Proactive Risk</span></h1>
+      </div>
+      <button type="button" id="csv17" class="rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-semibold">CSV</button>
+    </header>
+    <form id="f17" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+      <div class="grid grid-cols-2 gap-3">
+        <select id="mode17" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm"><option value="RCA">RCA / CAPA</option><option value="FMEA">FMEA</option></select>
+        <input id="owner17" required placeholder="អ្នកទទួលខុសត្រូវ • Owner" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm" />
+      </div>
+      <input id="cause17" required placeholder="មូលហេតុដើម / Failure Mode" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm" />
+      <input id="cap17" required placeholder="វិធានការកែតម្រូវ • CAPA" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm" />
+      <button class="w-full rounded-xl bg-sky-600 text-white py-2.5 text-xs font-bold">រក្សាទុក • Save</button>
+    </form>
+    <div id="list17" class="space-y-2 text-xs"></div>
+  </div>
+  <script>
+    const K17 = 'rad_tool17_rca_v1';
+    const load = () => JSON.parse(localStorage.getItem(K17) || '[]');
+    const render = () => { document.getElementById('list17').innerHTML = load().map(r => `<div class="rounded-xl border border-slate-200 dark:border-slate-800 px-3 py-2"><b>[${r.mode}]</b> ${r.cause} → <i>${r.cap}</i> <span class="text-slate-500">(${r.owner})</span></div>`).join(''); };
+    f17.addEventListener('submit', e => { e.preventDefault(); const logs = load(); logs.unshift({ mode: mode17.value, owner: owner17.value.trim(), cause: cause17.value.trim(), cap: cap17.value.trim() }); localStorage.setItem(K17, JSON.stringify(logs)); render(); f17.reset(); });
+    csv17.addEventListener('click', () => { const r = load(); if (!r.length) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([['mode,owner,cause,cap', ...r.map(x => `${x.mode},${x.owner},${x.cause},${x.cap}`)].join('\n')], {type:'text/csv'})); a.download='tool17_rca.csv'; a.click(); });
+    render();
+  </script>
+</body>
+</html>
